@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aviso de Cliente Agendamento</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #000;
+    }
+    .marca-dagua {
+      position: fixed;
+      font-size: 15px;
+      color: rgba(0, 0, 0, 0.05);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 50px;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 0.8em;
+      color: #555;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      font-size: 0.8em;
+      color: #333;
+    }
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      padding: 6px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 0.8em;
+      background-color: #fff;
+      color: #000;
+      box-sizing: border-box;
+    }
+    .linha-horizontal {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .linha-horizontal > div {
+      flex: 1;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+    }
+    .contato-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .contato-wrapper {
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 7px;
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.8em;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #003d80;
+    }
+    .botao-pequeno {
+      width: auto;
+      padding: 4px 6px;
+      margin-bottom: 15px;
+      font-size: 0.7em;
+    }
+    .btn-remover {
+      padding: 3px 5px;
+      background-color: #e74c3c;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.7em;
+    }
+    .btn-remover:hover {
+      background-color: #c0392b;
+    }
+    textarea {
+      resize: vertical;
+    }
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.7em;
+      color: #777;
+    }
+    .campo-obrigatorio {
+      border: 1px solid #e74c3c !important;
+    }
+    .erro-mensagem {
+      color: #e74c3c;
+      font-size: 0.7em;
+      margin-top: -10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Aviso de Cliente Agendamento</h1>
+  <h2>Preencha os campos abaixo para gerar o aviso de agendamento</h2>
+  <form id="form">
+    <div class="linha-horizontal">
+      <div>
+        <label for="cliente">Nome completo e CPF do cliente</label>
+        <input type="text" id="cliente" name="cliente" placeholder="Ex: JOÃO - 123.456.789-00" required style="text-transform: uppercase;">
+      </div>
+      <div>
+        <label for="assunto">Assunto do atendimento</label>
+        <input type="text" id="assunto" name="assunto" placeholder="Ex: Revisão contratual" required style="text-transform: uppercase;">
+      </div>
+    </div>
+
+    <div class="linha-horizontal">
+      <div>
+        <label for="data">Agendamento para o dia</label>
+        <input type="date" id="data" name="data" required>
+      </div>
+      <div>
+        <label for="hora">Horário</label>
+        <input type="time" id="hora" name="hora" required min="08:00" max="18:00">
+      </div>
+      <div>
+        <label for="tipo">Modalidade de atendimento</label>
+        <select id="tipo" name="tipo" required>
+          <option value="">Selecione</option>
+          <option value="Presencial">Presencial</option>
+          <option value="Virtual">Virtual</option>
+        </select>
+      </div>
+      <div>
+        <label for="localAtendimento">LOCAL DO ATENDIMENTO</label>
+        <select id="localAtendimento" name="localAtendimento" required>
+          <option value="">Selecione</option>
+          <option value="Lôbo - Arapiraca/AL">Lôbo - Arapiraca/AL</option>
+          <option value="Lôbo - Maceió/AL">Lôbo - Maceió/AL</option>
+          <option value="Lôbo - Propriá/SE">Lôbo - Propriá/SE</option>
+          <option value="Lôbo - Aracaju/SE">Lôbo - Aracaju/SE</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="descricao">Descrição do atendimento</label>
+    <textarea id="descricao" name="descricao" rows="4" required placeholder="Exemplo: Cliente JOÃO, CPF 123.456.789-00, comparecerá presencialmente para tratar do andamento do processo cível nº 202501234567."></textarea>
+
+    <label>Telefone(s) / WhatsApp(s) <span style="color: #e74c3c;">*</span></label>
+    <div id="contatos" class="contato-wrapper">
+      <div class="contato-group">
+        <input type="text" name="contato_numero[]" placeholder="(00) 00000-0000" maxlength="15" oninput="formatarNumeros(this)" required>
+        <input type="text" name="contato_nome[]" placeholder="Nome do contato" maxlength="20" required>
+        <button type="button" class="btn-remover" onclick="removerContato(this)">Remover</button>
+      </div>
+    </div>
+    <div id="erro-contato" class="erro-mensagem">É necessário informar pelo menos um contato completo (número e nome).</div>
+    <button type="button" class="botao-pequeno" onclick="adicionarContato()">Adicionar Contato</button>
+
+    <div class="linha-horizontal">
+      <div>
+        <label for="agendadoPor">Agendado por</label>
+        <input type="text" id="agendadoPor" name="agendadoPor" placeholder="EX: JOÃO" required style="text-transform: uppercase;">
+      </div>
+      <div>
+        <label for="parceiro">PARCEIRO</label>
+        <input type="text" id="parceiro" name="parceiro" placeholder="EX: MARIA" style="text-transform: uppercase;">
+      </div>
+    </div>
+
+    <button type="submit">Copiar texto</button>
+  </form>
+</div>
+<footer>
+  &copy; 2025 LÔBO ADVOCACIA
+</footer>
+
+<script>
+  document.getElementById('data').min = new Date().toISOString().split('T')[0];
+  document.getElementById('data').max = '2030-12-31';
+
+  function formatarNumeros(campo) {
+    let valor = campo.value.replace(/\D/g, '');
+    let resultado = '';
+    for (let i = 0; i < valor.length;) {
+      if (valor.length - i >= 11) {
+        resultado += `(${valor.slice(i, i+2)}) ${valor.slice(i+2, i+7)}-${valor.slice(i+7, i+11)}, `;
+        i += 11;
+      } else {
+        resultado += valor.slice(i);
+        break;
+      }
+    }
+    campo.value = resultado.trim().replace(/,\s*$/, '');
+  }
+
+  function adicionarContato() {
+    const wrapper = document.getElementById('contatos');
+    const div = document.createElement('div');
+    div.className = 'contato-group';
+    div.innerHTML = `
+      <input type="text" name="contato_numero[]" placeholder="(00) 00000-0000" maxlength="15" oninput="formatarNumeros(this)" required>
+      <input type="text" name="contato_nome[]" placeholder="Nome do contato" maxlength="20" required>
+      <button type="button" class="btn-remover" onclick="removerContato(this)">Remover</button>
+    `;
+    wrapper.appendChild(div);
+  }
+
+  function removerContato(botao) {
+    const grupo = botao.parentElement;
+    const todosGrupos = document.querySelectorAll('.contato-group');
+    
+    // Não permitir remover se for o único grupo de contato
+    if (todosGrupos.length > 1) {
+      grupo.remove();
+    } else {
+      alert('É necessário ter pelo menos um contato.');
+    }
+  }
+
+  function validarContatos() {
+    const numerosContato = Array.from(document.getElementsByName('contato_numero[]'));
+    const nomesContato = Array.from(document.getElementsByName('contato_nome[]'));
+    const erroContato = document.getElementById('erro-contato');
+    
+    let contatoValido = false;
+    
+    for (let i = 0; i < numerosContato.length; i++) {
+      const numero = numerosContato[i].value.trim();
+      const nome = nomesContato[i].value.trim();
+      
+      if (numero && nome) {
+        contatoValido = true;
+        numerosContato[i].classList.remove('campo-obrigatorio');
+        nomesContato[i].classList.remove('campo-obrigatorio');
+      } else if (numero || nome) {
+        // Se um dos campos está preenchido mas o outro não
+        if (!numero) numerosContato[i].classList.add('campo-obrigatorio');
+        if (!nome) nomesContato[i].classList.add('campo-obrigatorio');
+      }
+    }
+    
+    if (!contatoValido) {
+      erroContato.style.display = 'block';
+      numerosContato.forEach(input => {
+        if (!input.value.trim()) input.classList.add('campo-obrigatorio');
+      });
+      nomesContato.forEach(input => {
+        if (!input.value.trim()) input.classList.add('campo-obrigatorio');
+      });
+    } else {
+      erroContato.style.display = 'none';
+    }
+    
+    return contatoValido;
+  }
+
+  document.getElementById('form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    // Validar se pelo menos um contato está completo
+    if (!validarContatos()) {
+      return;
+    }
+
+    const cliente = document.getElementById('cliente').value.toUpperCase();
+    const assunto = document.getElementById('assunto').value.toUpperCase();
+    const dataRaw = document.getElementById('data').value;
+    const [yyyy, mm, dd] = dataRaw.split('-');
+    const data = `${dd}/${mm}/${yyyy}`;
+    const hora = document.getElementById('hora').value;
+    const tipo = document.getElementById("tipo").value;
+    const localAtendimento = document.getElementById("localAtendimento").value;
+    const descricao = document.getElementById("descricao").value;
+    const agendadoPor = document.getElementById("agendadoPor").value.toUpperCase();
+    const parceiro = document.getElementById("parceiro").value.toUpperCase();
+
+    const contatosNum = Array.from(document.getElementsByName("contato_numero[]")).map(input => input.value).filter(Boolean);
+    const contatosNom = Array.from(document.getElementsByName("contato_nome[]")).map(input => input.value).filter(Boolean);
+    
+    // Montar texto de contatos com os dados reais
+    let contatosTexto = "";
+    for (let i = 0; i < contatosNum.length; i++) {
+      if (contatosNum[i] && contatosNom[i]) {
+        contatosTexto += `📞 ${contatosNum[i]} - ${contatosNom[i]}\n`;
+      }
+    }
+    
+    // Se não houver contatos válidos, usar o formato padrão
+    if (!contatosTexto) {
+      contatosTexto = "📞 (XX) XXXXX-XXXX - Contato Principal\n";
+    }
+    
+    // Texto formatado conforme o modelo solicitado
+    let texto = `✅ AVISO DE CLIENTE AGENDAMENTO ✅\n\n👤 CLIENTE: ${cliente}\n📄 ASSUNTO: ${assunto}\n\n🗓️ Data: ${data} às ${hora}h\n📍 Modalidade: ${tipo.toUpperCase()}\n📍 Local do Atendimento: ${localAtendimento}\n\n📝 DESCRIÇÃO DO ATENDIMENTO: ${descricao}\n━━━━━━━━━━━━━━━━\n${contatosTexto}━━━━━━━━━━━━━━━━\n✍️ AGENDADO POR: ${agendadoPor}`;
+    
+    // Adicionar parceiro se preenchido
+    if (parceiro.trim()) {
+      texto += `\n🤝 PARCEIRO: ${parceiro}`;
+    }
+    
+    texto += `\n\nNo final do dia informe a necessidade de reagendamento se necessário assim como o feedback se o cliente compareceu.`;
+
+    navigator.clipboard.writeText(texto).then(() => {
+      alert('Texto copiado com sucesso!');
+    });
+  });
+  
+  // Adicionar validação em tempo real para os campos de contato
+  document.addEventListener('input', function(e) {
+    if (e.target.name === 'contato_numero[]' || e.target.name === 'contato_nome[]') {
+      e.target.classList.remove('campo-obrigatorio');
+      if (document.getElementById('erro-contato').style.display === 'block') {
+        validarContatos();
+      }
+    }
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const marcaTexto = "LÔBO ADVOCACIA";
+    const totalMarcas = 30;
+    const body = document.body;
+
+    for (let i = 0; i < totalMarcas; i++) {
+      const div = document.createElement("div");
+      div.className = "marca-dagua";
+      div.textContent = marcaTexto;
+
+      const top = Math.random() * 95;
+      const left = Math.random() * 95;
+      div.style.top = top + "%";
+      div.style.left = left + "%";
+      div.style.transform = "translate(-50%, -50%) rotate(-30deg)";
+      div.style.position = "fixed";
+      div.style.fontSize = "15px";
+      div.style.color = "rgba(0, 0, 0, 0.05)";
+      div.style.pointerEvents = "none";
+      div.style.zIndex = "0";
+      div.style.whiteSpace = "nowrap";
+
+      body.appendChild(div);
+    }
+  });
+</script>
+</body>
+</html>
+
